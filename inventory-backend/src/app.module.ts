@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CategoriesModule } from './categories/categories.module';
+import { ProductsModule } from './products/products.module';  // ✅ ADD THIS
 import { UploadsModule } from './uploads/uploads.module';
 
 @Module({
@@ -13,7 +13,6 @@ import { UploadsModule } from './uploads/uploads.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
-
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
@@ -25,12 +24,12 @@ import { UploadsModule } from './uploads/uploads.module';
         database: configService.get('DB_DATABASE'),
         autoLoadEntities: true,
         synchronize: false,
-        logging: true, // Optional: helps with debugging
+        logging: true,
       }),
       inject: [ConfigService],
     }),
-
     CategoriesModule,
+    ProductsModule,  // ✅ ADD THIS LINE
     UploadsModule,
   ],
   controllers: [AppController],
