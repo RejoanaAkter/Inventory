@@ -10,5 +10,4 @@ export class InitialSchema1786967575752 implements MigrationInterface {
     public async down(queryRunner: QueryRunner): Promise<void> {
         await queryRunner.query(`DROP TABLE \`categories\``);
     }
-
 }
