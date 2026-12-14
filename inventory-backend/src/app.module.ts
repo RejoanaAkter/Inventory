@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { CategoriesModule } from './categories/categories.module';
 import { ProductsModule } from './products/products.module';  // ✅ ADD THIS
 import { UploadsModule } from './uploads/uploads.module';
+import { VariationsModule } from './variations/variations.module';
 
 @Module({
   imports: [
@@ -30,7 +31,7 @@ import { UploadsModule } from './uploads/uploads.module';
     }),
     CategoriesModule,
     ProductsModule,  // ✅ ADD THIS LINE
-    UploadsModule,
+    UploadsModule, VariationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
